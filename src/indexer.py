@@ -35,7 +35,7 @@ def run_indexing():
     dataset = load_dataset("MongoDB/embedded_movies", split="train")
     print(f"Downloaded {len(dataset)} movies")
 
-    sample_size = min(500, len(dataset))
+    sample_size = len(dataset)
     sample_data = dataset.shuffle(seed=42).select(range(sample_size))
 
     print(f"\n[4/6] Processing {sample_size} movies...")
@@ -53,11 +53,11 @@ def run_indexing():
         movie = {
             "title": item.get("title", "Unknown"),
             "plot": plot,
-            "genres": item.get("genres", []),
+            "genres": item.get("genres") or [],
             "year": extract_year(item.get("released")),
             "runtime": item.get("runtime"),
-            "cast": item.get("cast", [])[:5],
-            "directors": item.get("directors", []),
+            "cast": (item.get("cast") or [])[:5],
+            "directors": item.get("directors") or [],
             "imdb_rating": (
                 item.get("imdb", {}).get("rating")
                 if isinstance(item.get("imdb"), dict)

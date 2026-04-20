@@ -30,7 +30,7 @@ class MongoManager:
                     {"type": "filter", "path": "year"},
                 ]
             },
-            name="mood_search_index",
+            name="mood_search_index_2048",
             type="vectorSearch",
         )
         try:

@@ -66,7 +66,7 @@ def search_by_mood(request: MoodSearchRequest):
 
     vector_search_stage = {
         "$vectorSearch": {
-            "index": "mood_search_index",
+            "index": "mood_search_index_2048",
             "path": "plot_embedding",
             "queryVector": query_embedding,
             "numCandidates": 150,
